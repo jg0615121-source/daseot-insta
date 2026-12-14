@@ -105,7 +105,7 @@ window.build = (post, idx) => {
     <div class="rows">${f.map(([k, v]) => `<div><em>${esc(k)}</em><b class="${k !== '어디' && /\d|무료/.test(v) ? 'hi' : ''}">${esc(v)}</b></div>`).join('')}</div>`;
   $('end').innerHTML = `<h2>${em(it.reel_end || '이번 주말\n[여기] 어때?')}</h2>
     <div class="send">→ ${esc(((post.outro || {}).lines || [])[1] || '같이 갈 친구 태그하기')}</div>
-    <div class="more">이번 주말 충주 다른 곳은 옆 카드뉴스에</div>
+    <div class="more">충주 다른 곳은 옆 카드뉴스에 정리해둠</div>
     <div class="h">@${esc(post.handle || 'zoomin.chungju')}</div>`;
   window._imgs = imgs.map(s => { const im = new Image(); im.src = s; return im; });
   total = HOOK + CUT * n + CARD + END;
