@@ -80,7 +80,7 @@ jobs:
           IMAGES_DEPLOY_KEY: ${{ secrets.IMAGES_DEPLOY_KEY }}
         run: |
           if [ -z "$IMAGES_DEPLOY_KEY" ]; then
-            echo "IMAGES_DEPLOY_KEY가 없어서 이미지 업로드와 게시를 건너뜀."
+            echo "IMAGES_DEPLOY_KEY가 없어서 이미지 업로드를 건너뜀."
             exit 0
           fi
           key="$RUNNER_TEMP/images_key"
@@ -101,18 +101,3 @@ jobs:
           git push
           # 커밋 주소로 고정해야 같은 날짜를 다시 돌려도 예전 캐시 이미지가 안 나감
           echo "base=https://raw.githubusercontent.com/${IMAGES_REPO}/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: 인스타그램 게시
-        if: steps.images.outputs.base != ''
-        env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_API_HOST: ${{ vars.IG_API_HOST }}
-          IMAGE_BASE_URL: ${{ steps.images.outputs.base }}
-        run: |
-          for f in ${{ steps.pick.outputs.posts }}; do
-            python scripts/publish.py "$f"
-          done
-          git add posts
-          git commit -m "게시 기록: ${{ steps.pick.outputs.posts }}" || true
-          git push || true
